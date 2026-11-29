@@ -601,7 +601,7 @@ function render(){
       const id = a.id || a.athleteId || `${a.firstName || ""}${a.lastName || ""}`;
       if(!athletes[id]){
         const insightKey = String(
-          a.federationID ||
+            a.id || a.athleteId || a.federationID ||
           `${a.firstName || ""}|${a.lastName || ""}|${a.birthDate || ""}`
         ).trim().toLowerCase();
         athletes[id] = {

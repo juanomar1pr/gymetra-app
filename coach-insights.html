@@ -463,7 +463,7 @@ function buildEventDefs(program){
 let visibleEvents = { aa:true, floor:false, vault:false, bars:false, beam:false };
 
 function athleteKey(a){
-  return String(a.federationID || `${a.firstName}|${a.lastName}|${a.birthDate||""}`).toLowerCase().trim();
+  return String(a.id || a.athleteId || a.federationID || `${a.firstName}|${a.lastName}|${a.birthDate||""}`).toLowerCase().trim();
 }
 function athleteDisplay(a){ return `${a.firstName} ${a.lastName}`; }
 function initials(a){ return `${(a.firstName||"?")[0]}${(a.lastName||"?")[0]}`.toUpperCase(); }

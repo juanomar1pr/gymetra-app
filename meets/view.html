@@ -562,11 +562,15 @@ function buildEventFilters(){
   });
 }
 
-function rankBadgeHTML(i){
-  const n = i + 1;
-  const cls = n === 1 ? "gold" : n === 2 ? "silver" : n === 3 ? "bronze" : "";
-  return `<span class="rank-badge ${cls}">${n}</span>`;
+
+function rankBadgeHTML(rank, tied){
+  const cls = rank === 1 ? "gold"
+    : rank === 2 ? "silver"
+    : rank === 3 ? "bronze" : "";
+
+  return `<span class="rank-badge ${cls}">${tied ? "T" : ""}${rank}</span>`;
 }
+
 
 function render(){
   const head = document.getElementById("table-head");
@@ -617,12 +621,35 @@ function render(){
     });
   });
 
-  const list = Object.values(athletes)
-    .filter(a => {
-      const searchable = (a.name + " " + a.team + " " + a.level + " " + a.ageDivision).toLowerCase();
-      return searchable.includes(query);
-    })
-    .sort((a,b) => (b.scores[curSortEvent] || 0) - (a.scores[curSortEvent] || 0));
+const scoreKey = a => Number(
+  (a.scores[curSortEvent] || 0).toFixed(3)
+);
+
+const ranked = Object.values(athletes)
+  .sort((a, b) => scoreKey(b) - scoreKey(a));
+
+let rank = 0;
+
+ranked.forEach((a, i) => {
+  const score = scoreKey(a);
+
+  if(i === 0 || score !== scoreKey(ranked[i - 1])){
+    rank = i + 1;
+  }
+
+  a.rank = rank;
+  a.tied =
+    (i > 0 && score === scoreKey(ranked[i - 1])) ||
+    (i + 1 < ranked.length && score === scoreKey(ranked[i + 1]));
+});
+
+const list = ranked.filter(a => {
+  const searchable = (
+    a.name + " " + a.team + " " + a.level + " " + a.ageDivision
+  ).toLowerCase();
+
+  return searchable.includes(query);
+});
 
   body.innerHTML = "";
 
@@ -636,7 +663,7 @@ function render(){
   list.forEach((a,i) => {
     const tr = document.createElement("tr");
     let html =
-      `<td class="col-rank">${rankBadgeHTML(i)}</td>` +
+    `<td class="col-rank">${rankBadgeHTML(a.rank, a.tied)}</td>` +
       `<td class="col-name">
           <b>${escapeHtml(a.name)}</b><br>
           <small>${escapeHtml([a.level, a.ageDivision].filter(Boolean).join(" • "))}</small>

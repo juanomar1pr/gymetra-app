@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
       background-color: #f9fafb;
       color: #111827;
       margin: 0;
@@ -24,41 +25,133 @@
       font-size: 28px;
       margin-bottom: 12px;
     }
+    h2 {
+      font-size: 20px;
+      margin-top: 28px;
+    }
     p {
       font-size: 16px;
       line-height: 1.6;
       color: #374151;
+    }
+    a {
+      color: #2563eb;
+      overflow-wrap: anywhere;
     }
     .footer {
       margin-top: 32px;
       font-size: 14px;
       color: #6b7280;
     }
+    @media (max-width: 600px) {
+      .container {
+        margin: 16px;
+        padding: 24px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Privacy Policy</h1>
+  <main class="container">
+    <h1>Gymetra Privacy Policy</h1>
 
     <p>
-      Gymetra respects your privacy.
-      The app does <strong>not collect, store, or share</strong> any personal user data.
+      Gymetra supports local gymnastics scoring and optional online
+      publication of competition results. Local scoring does not
+      require a publishing account.
     </p>
 
+    <h2>Local data and Judge devices</h2>
     <p>
-      All information used by Gymetra is stored locally on the user’s device.
-      No analytics, tracking technologies, or third-party services are used.
+      Meet files, athlete registration information, scores, and
+      recovery data are stored on your device. The Host shares
+      roster and scoring information with approved Judge devices
+      over the local network. You control where exported files
+      and reports are saved or shared.
     </p>
 
+    <h2>Publishing accounts</h2>
     <p>
-      Gymetra does not transmit personal data to external servers.
+      Gymetra uses Supabase to authenticate users, manage publishing
+      accounts, and store online results. Signing in with an email
+      verification code or Sign in with Apple involves processing
+      your email address and account identifiers. Verification
+      emails are delivered through our email service provider.
+    </p>
+    <p>
+      Account information identifies who controls a publication,
+      enables account management and deletion, and helps protect
+      the publishing service from unauthorized use.
     </p>
 
-    <div class="footer">
+    <h2>Public results</h2>
+    <p>
+      When you choose to publish, uploaded information may include
+      meet names and identifiers, dates, venue, host gym, session
+      information, athlete names and identifiers, clubs, levels,
+      age categories, groups, heats, rankings, and scores.
+      Published results are publicly accessible.
+    </p>
+    <p>
+      The results upload does not include your
+      <code>.myg</code> file, athlete birth dates, federation
+      membership numbers, or private registration notes.
+    </p>
+    <p>
+      Only publish information you are authorized to share.
+      Organizers are responsible for obtaining any necessary
+      permissions before publishing information about athletes,
+      including minors.
+    </p>
+
+    <h2>Apple subscriptions</h2>
+    <p>
+      Apple processes App Store subscription payments. Gymetra
+      uses StoreKit transaction and entitlement information to
+      provide Prime features.
+    </p>
+    <p>
+      When you publish while signed in, Gymetra may send an
+      Apple-signed transaction to Supabase for verification.
+      Purchase identifiers, subscription expiration, and verification
+      information may be stored and associated with your publishing
+      account. Gymetra does not receive your payment card details.
+    </p>
+
+    <h2>Withdrawal, retention, and deletion</h2>
+    <p>
+      Withdrawing a publication removes it from public view but
+      keeps the stored results available for republication.
+      Publishing account information and online results are retained
+      to provide these services until you delete your account or
+      request applicable removal.
+    </p>
+    <p>
+      You can delete your publishing account from the app.
+      This removes the account and its associated online publications
+      from the active service. This statement does not promise
+      immediate erasure from infrastructure backups or technical logs.
+    </p>
+    <p>
+      Deleting your publishing account does not delete local meet
+      files or exports and does not cancel an Apple subscription.
+      Manage subscriptions through your Apple account and delete
+      local files on the devices where they are saved.
+      Copies previously downloaded or shared by others are outside
+      Gymetra’s control.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For privacy questions or removal requests, contact
+      <a href="mailto:gymetra@outlook.com">gymetra@outlook.com</a>.
+    </p>
+
+    <footer class="footer">
       <p>
-        If this policy changes in the future, it will be updated on this page.
+        Changes to this privacy policy will be published on this page.
       </p>
-    </div>
-  </div>
+    </footer>
+  </main>
 </body>
 </html>

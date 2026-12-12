@@ -699,6 +699,23 @@
   object-fit:cover;
 
 }
+    .hero-logo {
+  overflow: hidden;
+}
+
+.hero-logo img {
+  border-radius: inherit;
+}
+
+.hero-logo:hover {
+  border-radius: 28px;
+}
+
+@media (max-width: 600px) {
+  .hero-logo:hover {
+    border-radius: 22px;
+  }
+}
     /* Single Mac host download */
     .cards-grid { grid-template-columns: minmax(0, 1fr); max-width: 620px; margin: 0 auto; }
   </style>
